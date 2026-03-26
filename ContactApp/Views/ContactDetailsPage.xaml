@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:viewmodels="clr-namespace:ContactApp.ViewModels"
+             x:Class="ContactApp.Views.ContactDetailsPage"
+             Title="Contact Details">
+
+    <VerticalStackLayout Padding="20" Spacing="15">
+        <Entry Text="{Binding Contact.Name}" IsReadOnly="{Binding IsNotEditing}" />
+        <Entry Text="{Binding Contact.Email}" IsReadOnly="{Binding IsNotEditing}" />
+        <Entry Text="{Binding Contact.PhoneNumber}" IsReadOnly="{Binding IsNotEditing}" />
+        <Entry Text="{Binding Contact.Description}" IsReadOnly="{Binding IsNotEditing}" />
+
+        <Button Text="Edit" Command="{Binding ToggleEditCommand}" IsVisible="{Binding IsNotEditing}" />
+        <Button Text="Save" Command="{Binding SaveCommand}" IsVisible="{Binding IsEditing}" />
+        <Button Text="Back to Contacts" Command="{Binding GoBackCommand}" />
+    </VerticalStackLayout>
+
+</ContentPage>
